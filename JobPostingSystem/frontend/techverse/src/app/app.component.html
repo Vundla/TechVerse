@@ -1,0 +1,39 @@
+<header class="site-header">
+  <div class="brand">
+    <img class="leopard-mark" src="/assets/images/leopard.svg" alt="leopard mark" />
+    <div>
+      <h1>TechVerse</h1>
+      <div class="sub">Connecting African talent — unity, growth, and innovation</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="toggle" (click)="toggleDark()">☾</button>
+  <select (change)="setBg($event)" aria-label="Background selector">
+      <option *ngFor="let b of bgOptions" [value]="b">{{b}}</option>
+    </select>
+  </div>
+</header>
+<main class="container">
+  <nav class="main-nav">
+    <div class="left">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/jobs" routerLinkActive="active">Jobs</a>
+      <a routerLink="/jobs/new" routerLinkActive="active" *ngIf="auth.currentUser?.role === 'employer' || auth.currentUser?.role === 'recruiter'">Post Job</a>
+      <a routerLink="/applications" routerLinkActive="active" *ngIf="auth.currentUser">Applications</a>
+      <a routerLink="/dashboard" routerLinkActive="active" *ngIf="auth.currentUser?.role === 'employer' || auth.currentUser?.role === 'recruiter'">Dashboard</a>
+    </div>
+    <div class="right">
+      <ng-container *ngIf="!auth.currentUser">
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register" class="btn-ghost">Register</a>
+      </ng-container>
+      <ng-container *ngIf="auth.currentUser">
+  <span class="user">👤 {{auth.currentUser.firstName}} ({{auth.currentUser.role}})</span>
+  <a (click)="logout()" class="btn-ghost">Logout</a>
+      </ng-container>
+    </div>
+  </nav>
+
+  <router-outlet></router-outlet>
+</main>

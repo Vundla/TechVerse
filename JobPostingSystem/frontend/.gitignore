@@ -1,0 +1,18 @@
+.NET/bin
+.NET/obj
+*.user
+.vs
+
+# Node / Angular
+node_modules/
+frontend/techverse/node_modules/
+frontend/techverse/dist/
+
+# Local envs and secrets
+*.env
+src/assets/env.js
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

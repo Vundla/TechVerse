@@ -1,0 +1,66 @@
+:root{ --bg:#f4f6f8; --text:#2c3e50; --accent:#3498db; --card:white }
+:host-context(body.dark){ --bg:#1e1e2f; --text:#f4f6f8; --accent:#9b59b6; --card:#2c2c3c }
+body{ background:var(--bg); color:var(--text); font-family: 'Segoe UI', sans-serif; margin:0 }
+/* leopard / royalty theme colors */
+:root{
+	--gold:#c79a2e; /* gold accent */
+	--leopard-spot:#2b1f0f; /* deep brown for spots */
+	--bg:#fffaf6;
+	--card:#fff;
+	--text:#1f1b16;
+}
+
+:root.dark{
+	--bg:#0f0f10;
+	--card:#121213;
+	--text:#efe9df;
+	--gold:#d4b25a;
+	--leopard-spot:#e8d9b8;
+}
+
+body{ background:var(--bg); color:var(--text); font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial; margin:0 }
+.container{ max-width:1100px; margin:1.5rem auto; padding:1rem }
+
+/* Site header */
+.site-header{ display:flex; justify-content:space-between; align-items:center; padding:1rem 1.2rem; background: linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.02)); border-bottom: 2px solid rgba(0,0,0,0.04) }
+.brand{ display:flex; gap:12px; align-items:center }
+.brand h1{ margin:0; font-size:1.4rem; letter-spacing:0.6px }
+.brand .sub{ font-size:.85rem; color:rgba(0,0,0,0.6) }
+.leopard-mark{ width:56px; height:56px; background: radial-gradient(circle at 30% 30%, var(--gold) 0%, rgba(0,0,0,0) 40%); padding:8px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08) }
+
+.controls{ display:flex; gap:8px; align-items:center }
+.toggle{ background:transparent; border:1px solid rgba(0,0,0,0.06); padding:.4rem .6rem; border-radius:8px; cursor:pointer }
+
+/* Navigation */
+.main-nav{ display:flex; justify-content:space-between; align-items:center; padding:.6rem 0 }
+.main-nav .left a{ margin-right:1rem; text-decoration:none; color:var(--text); padding:.45rem 0.6rem; border-radius:8px }
+.main-nav .left a:hover, .main-nav .left a.active{ background:linear-gradient(90deg, rgba(199,154,46,0.12), rgba(0,0,0,0.02)); color:var(--text); font-weight:600 }
+.main-nav .right a{ margin-left:0.6rem }
+.btn-ghost{ border:1px solid rgba(0,0,0,0.06); padding:.4rem .6rem; border-radius:8px; text-decoration:none }
+.user{ font-weight:600; margin-right:.6rem }
+
+/* Cards and forms */
+.card, form{ background:var(--card); padding:1rem; border-radius:12px; box-shadow:0 8px 30px rgba(15,12,8,0.06); margin-bottom:1rem }
+input, select, textarea{ width:100%; padding:.6rem; margin-top:.5rem; border-radius:8px; border:1px solid rgba(0,0,0,0.06) }
+button{ background: linear-gradient(90deg,var(--gold), #a67b1f); color:var(--card); border:none; padding:.6rem 1rem; border-radius:10px; cursor:pointer }
+
+@media (max-width:640px){ .container{ padding:.6rem } .main-nav{ flex-direction:column; align-items:flex-start } .brand h1{ font-size:1.1rem } }
+
+/* Leopard spots background overlay */
+.leopard-pattern{ position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.08; background-image: radial-gradient(circle at 10% 20%, var(--leopard-spot) 8px, transparent 10px), radial-gradient(circle at 80% 30%, var(--leopard-spot) 6px, transparent 9px), radial-gradient(circle at 60% 80%, var(--leopard-spot) 12px, transparent 16px); background-repeat: repeat; background-size: 160px 120px }
+
+/* ensure main content sits above pattern */
+main.container{ position:relative; z-index:2 }
+
+/* background images managed via data-bg attribute on <body> */
+body[data-bg='bg1']{ background-image: url('/assets/images/bg1.svg'); background-size: cover; background-attachment: fixed }
+body[data-bg='bg2']{ background-image: url('/assets/images/bg2.svg'); background-size: cover; background-attachment: fixed }
+body[data-bg='bg3']{ background-image: url('/assets/images/bg3.svg'); background-size: cover; background-attachment: fixed }
+body[data-bg='cyber1']{ background-image: url('/assets/images/cyber1.jpg'); background-size: cover; background-attachment: fixed }
+body[data-bg='cyber2']{ background-image: url('/assets/images/cyber2.jpg'); background-size: cover; background-attachment: fixed }
+body[data-bg='hacked']{ background-image: url('/assets/images/hacked.jpg'); background-size: cover; background-attachment: fixed }
+body[data-bg='banner']{ background-image: url('/assets/images/banner.jpg'); background-size: cover; background-attachment: fixed }
+
+/* overlay to improve readability */
+body::before{ content:''; position:fixed; left:0; right:0; top:0; bottom:0; pointer-events:none; background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)); z-index:0 }
+main.container{ position:relative; z-index:1 }
